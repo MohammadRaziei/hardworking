@@ -39,6 +39,10 @@
 \newfontfamily\fixedfont[Mapping=fix-quote]{XB Niloofar}
 
 \setdigitfont{Yas}
+
+% ساعت‌ها: رقم‌های فارسی با ترتیب درست hh:mm (داخل \lr ارقام لاتین به رقم فارسی تبدیل نمی‌شوند)
+\newfontfamily\timefont[Ligatures=PersianTeX]{Yas}
+\newcommand{\tm}[1]{\lr{{\timefont #1}}}
 \setlatintextfont{Times New Roman}
 
 \newfontfamily\enfont{TeX Gyre Termes}
@@ -93,11 +97,11 @@
 % برچسب نوع ارائه کنار نام کاندیدها
 \newcommand{\tg}[1]{{\color{mci-gold}\footnotesize(#1)}}
 
-% دو سطر کاندیدها در هر بازه: صنعت و پژوهشگاه‌های کاربردی / دانشگاه
-\newcommand{\cands}[2]{%
+% دو بخش در هر بازه: سخنران‌های اصلی و ذخیره
+\newcommand{\spk}[2]{%
 	\small
-	\textbf{\textcolor{mci-blue}{صنعت و پژوهشگاه کاربردی:}}~#1\par\smallskip
-	\textbf{\textcolor{mci-blue}{دانشگاه:}}~#2%
+	\textbf{\textcolor{mci-blue}{سخنران:}}~#1\par\smallskip
+	\textbf{\textcolor{mci-gray}{ذخیره:}}~#2%
 }
 
 % ─────────────────────────────────────────────────────────
@@ -128,7 +132,7 @@
 		\midrule
 		ظرفیت و قالب & ۱۵۰ نفر؛ حضوری با پخش زنده‌ی آنلاین؛ ثبت‌نام رایگان با تأیید قبلی؛ زبان فارسی با اسلایدهای انگلیسی؛ سخنرانان خارجی حضوری یا آنلاین \\
 		\midrule
-		پذیرایی & دو وقفه‌ی پذیرایی (ساعت ۱۰:۵۰ و ۱۵:۳۵) و یک وعده ناهار \\
+		پذیرایی & دو وقفه‌ی پذیرایی (ساعت \tm{10:50} و \tm{15:25}) و یک وعده ناهار \\
 		\midrule
 		مسئول رویداد & اسماعیل اسکندری \\
 		\midrule
@@ -238,7 +242,7 @@
 		\item \textbf{معرفی توانمندی (پیچ):} استارتاپ‌ها و شرکت‌ها محصول و توانمندی خود را معرفی می‌کنند \tg{پیچ}
 		\item \textbf{اعلام نیاز (ریورس پیچ):} بانک مرکزی و صنایع و عمودهای بزرگ‌تر نیازمندی‌های خود را اعلام می‌کنند \tg{نیاز}
 		\item \textbf{تجربه‌ی عملیاتی:} مهندسان و اساتید، کار اجرایی، تجربی یا پایلوت آزمایشگاهی خود را ارائه می‌کنند؛ ارائه‌ی مروری یا معرفی مقاله و کتاب مدنظر نیست \tg{پایلوت}
-		\item \textbf{کلیپ:} سه کلیپ کوتاه (حدود ۵ دقیقه) درباره‌ی معاونت علمی و حمایت‌ها، مراکز نوآوری کوانتوم و حمایت از شرکت‌های دانش‌بنیان \tg{کلیپ}
+		\item \textbf{کلیپ:} دو کلیپ کوتاه (حدود ۵ دقیقه): معاونت علمی، حمایت‌ها و مراکز نوآوری کوانتوم؛ و حمایت از شرکت‌های دانش‌بنیان و اعضای هیئت علمی \tg{کلیپ}
 	\end{itemize}
 
 	% ════════════════════════════════════════════════════════
@@ -246,110 +250,104 @@
 	% ════════════════════════════════════════════════════════
 	\section{برنامه‌ی رویداد}\label{sec:schedule}
 
-	% ── بازه‌های سخنرانی: عنوان (ttl) و کاندیدها (cnd) برای هر دو حالت مشترک است ──
 	\newcommand{\ttlPA}{\textbf{رمزنگاری پساکوانتومی} \newline مهاجرت به \lr{PQC}: نیاز بانکداری و چشم‌انداز فنی}
-	\newcommand{\cndPA}{\cands{بانک‌های بزرگ، با هماهنگی بانک مرکزی \tg{نیاز}؛ \lr{PQShield} \tg{پیچ، آنلاین}؛ \lr{Post-Quantum} \tg{پیچ، آنلاین}}{دکتر اقلیدس (شریف)؛ دکتر پیلارام (شریف)}}
+	\newcommand{\cndPA}{\spk{بانک‌های بزرگ، با هماهنگی بانک مرکزی \tg{نیاز}؛ \lr{PQShield} \tg{پیچ، آنلاین}؛ دکتر اقلیدس (شریف)}{\lr{Post-Quantum} \tg{پیچ، آنلاین}؛ دکتر پیلارام (شریف)}}
 
 	\newcommand{\ttlPB}{\textbf{رمزنگاری پساکوانتومی} \newline پیاده‌سازی \lr{PQC} روی سخت‌افزار: \lr{VPN}، \lr{HSM} و تراشه}
-	\newcommand{\cndPB}{\cands{نوآوران امن‌اندیش شریف (نآد) \tg{پیچ}؛ \lr{Crypto4A} \tg{پیچ، آنلاین}؛ \lr{Utimaco} \tg{پیچ، آنلاین}؛ \lr{SEALSQ} \tg{پیچ، آنلاین}}{\lr{Mahnaz Namazi Rizi} (\lr{Leiden}) \tg{آنلاین}؛ \lr{Kiarash Sedghi} \tg{آنلاین}}}
+	\newcommand{\cndPB}{\spk{نوآوران امن‌اندیش شریف (نآد) \tg{پیچ}؛ \lr{Crypto4A} \tg{پیچ، آنلاین}؛ \lr{Mahnaz Namazi Rizi} (\lr{Leiden}) \tg{آنلاین}}{\lr{Utimaco} \tg{پیچ، آنلاین}؛ \lr{SEALSQ} \tg{پیچ، آنلاین}؛ \lr{Kiarash Sedghi} \tg{آنلاین}}}
 
 	\newcommand{\ttlPC}{\textbf{رمزنگاری پساکوانتومی} \newline مدیریت ریسک و نقشه‌ی مهاجرت در زیرساخت‌های حیاتی}
-	\newcommand{\cndPC}{\cands{مهندسان همراه اول (تجربه‌ی اپراتور) \tg{نیاز}؛ \lr{QuSecure} \tg{پیچ، آنلاین}؛ \lr{evolutionQ} \tg{پیچ، آنلاین}؛ \lr{Leila Taghizadeh} (\lr{PKI Consortium}، \lr{ETSI}) \tg{آنلاین}}{دکتر صفوی‌نائینی (\lr{Calgary}) \tg{آنلاین}؛ \lr{Rachid El Bansarkhani} \tg{آنلاین}}}
-
-	\newcommand{\ttlPD}{\textbf{رمزنگاری پساکوانتومی} \newline پیچ استارتاپ‌ها: کشف رمزنگاری (\lr{CBOM}) و خدمات مهاجرت}
-	\newcommand{\cndPD}{\cands{\lr{PortyQ} \tg{پیچ، آنلاین}؛ \lr{SecureQuantum} \tg{پیچ، آنلاین}؛ \lr{AllSecurex} \tg{پیچ، آنلاین}؛ \lr{CryptoNext Security} \tg{پیچ، آنلاین}}{\lr{Soundes Marzougui} \tg{آنلاین}؛ \lr{Saleh Darzi} \tg{آنلاین}}}
+	\newcommand{\cndPC}{\spk{مهندسان همراه اول (تجربه‌ی اپراتور) \tg{نیاز}؛ \lr{QuSecure} \tg{پیچ، آنلاین}؛ دکتر صفوی‌نائینی (\lr{Calgary}) \tg{آنلاین}}{\lr{evolutionQ} \tg{پیچ، آنلاین}؛ \lr{Leila Taghizadeh} (\lr{PKI Consortium}، \lr{ETSI}) \tg{آنلاین}؛ \lr{Rachid El Bansarkhani} \tg{آنلاین}}}
 
 	\newcommand{\ttlQA}{\textbf{مخابرات کوانتومی} \newline شبکه‌ی \lr{QKD} در ایران: پایلوت‌ها و نیاز بهره‌برداران}
-	\newcommand{\cndQA}{\cands{پژوهشگاه ارتباطات و فناوری اطلاعات \tg{پایلوت}؛ شرکت ارتباطات زیرساخت \tg{نیاز}؛ \lr{Parsa Quantum} \tg{پیچ}؛ دکتر رنجبر رفیع (پژوهشگاه ارتباطات) \tg{پایلوت}}{دکتر صالحی (شریف)؛ دکتر واحدی (علم و صنعت)}}
+	\newcommand{\cndQA}{\spk{پژوهشگاه ارتباطات و فناوری اطلاعات \tg{پایلوت}؛ شرکت ارتباطات زیرساخت \tg{نیاز}؛ \lr{Parsa Quantum} \tg{پیچ}؛ دکتر صالحی (شریف)}{دکتر رنجبر رفیع (پژوهشگاه ارتباطات) \tg{پایلوت}؛ دکتر واحدی (علم و صنعت)}}
 
 	\newcommand{\ttlQB}{\textbf{مخابرات کوانتومی} \newline \lr{QRNG} و محصولات بومی امنیت کوانتومی}
-	\newcommand{\cndQB}{\cands{فرهیختگان حامی علم و صنعت \tg{پیچ}؛ \lr{QuintessenceLabs} \tg{پیچ، آنلاین}؛ \lr{KETS Quantum Security} \tg{پیچ، آنلاین}}{دکتر بهرامپور (شریف)؛ دکتر رکنی‌زاده (مرکز کوانتومی اصفهان)}}
+	\newcommand{\cndQB}{\spk{فرهیختگان حامی علم و صنعت \tg{پیچ}؛ دکتر بهرامپور (شریف)}{\lr{QuintessenceLabs} \tg{پیچ، آنلاین}؛ \lr{KETS Quantum Security} \tg{پیچ، آنلاین}؛ دکتر رکنی‌زاده (مرکز کوانتومی اصفهان)}}
 
 	\newcommand{\ttlQC}{\textbf{مخابرات کوانتومی} \newline \lr{QKD} در شبکه‌های مخابراتی و مالی: تجربه‌ی بین‌المللی}
-	\newcommand{\cndQC}{\cands{\lr{ID Quantique} \tg{پیچ، آنلاین}؛ \lr{QNu Labs} \tg{پیچ، آنلاین}؛ \lr{LuxQuanta} \tg{پیچ، آنلاین}؛ \lr{Bahman Rashidi} (\lr{Comcast}) \tg{تجربه، آنلاین}}{دکتر رضوی (\lr{Leeds}) \tg{آنلاین}؛ \lr{Simon Devitt} (\lr{UTS}) \tg{آنلاین}}}
+	\newcommand{\cndQC}{\spk{\lr{ID Quantique} \tg{پیچ، آنلاین}؛ \lr{Bahman Rashidi} (\lr{Comcast}) \tg{تجربه، آنلاین}؛ دکتر رضوی (\lr{Leeds}) \tg{آنلاین}}{\lr{QNu Labs} \tg{پیچ، آنلاین}؛ \lr{LuxQuanta} \tg{پیچ، آنلاین}؛ \lr{Simon Devitt} (\lr{UTS}) \tg{آنلاین}}}
 
-	\newcommand{\ttlQD}{\textbf{مخابرات کوانتومی} \newline پیچ استارتاپ‌ها: مدیریت شبکه‌ی کوانتوم‌ایمن و \lr{QKD} تجاری}
-	\newcommand{\cndQD}{\cands{\lr{Qoolnet} \tg{پیچ، آنلاین}؛ \lr{Falqon Systems} \tg{پیچ، آنلاین}؛ \lr{QSECDEF} \tg{پیچ، آنلاین}}{\lr{Takuya Ikuta} (\lr{NTT}) \tg{آنلاین}؛ \lr{Ali Nawaz Ranjha} (\lr{Carleton}) \tg{آنلاین}}}
+	\newcommand{\ttlIR}{\textbf{پیچ شرکت‌های دانش‌بنیان ایرانی} \newline معرفی شرکت و محصولات (حدود ۸ دقیقه برای هر شرکت)}
+	\newcommand{\cndIR}{\spk{فوتون‌کاران (دکتر شجاعی)؛ تک‌فن؛ دکتر مهری حمیدی؛ نورآبی لیزر (دکتر آتوسا عربانیان)؛ زمهریرسازان \tg{پیچ}}{شرکت‌های ایرانی دیگر پیوست ب، با هماهنگی معاونت علمی}}
+
+	\newcommand{\ttlST}{\textbf{پیچ استارتاپ‌های خارجی} \newline کشف رمزنگاری (\lr{CBOM})، خدمات مهاجرت و مدیریت شبکه‌ی کوانتوم‌ایمن}
+	\newcommand{\cndST}{\spk{\lr{PortyQ}؛ \lr{SecureQuantum}؛ \lr{Qoolnet}؛ \lr{Falqon Systems} \tg{پیچ، آنلاین}}{\lr{AllSecurex}؛ \lr{CryptoNext Security}؛ \lr{QSECDEF} \tg{پیچ، آنلاین}}}
 
 	\newcommand{\ttlPanel}{\textbf{پنل گفت‌وگو} \newline از نیاز تا محصول: بومی‌سازی امنیت پساکوانتومی و ارتباطات کوانتومی}
 	\newcommand{\cndPanel}{\small
 		\textbf{\textcolor{mci-blue}{مجری:}}~\placeholder{مجری پنل}\par\smallskip
-		\textbf{\textcolor{mci-blue}{پنلیست‌های صنعت (۲ نفر):}}~نماینده‌ی بانک مرکزی؛ مدیرعامل نآد؛ جایگزین‌ها: \lr{Parsa Quantum}، یکی از بانک‌های بزرگ\par\smallskip
-		\textbf{\textcolor{mci-blue}{پنلیست‌های دانشگاه (۲ نفر):}}~دکتر صالحی (شریف)؛ دکتر اقلیدس (شریف)؛ جایگزین‌ها: دکتر واحدی، دکتر بهرامپور}
-
+		\textbf{\textcolor{mci-blue}{پنلیست‌های صنعت (۲ نفر):}}~نماینده‌ی بانک مرکزی؛ مدیرعامل نآد؛ ذخیره: \lr{Parsa Quantum}، یکی از بانک‌های بزرگ\par\smallskip
+		\textbf{\textcolor{mci-blue}{پنلیست‌های دانشگاه (۲ نفر):}}~دکتر صالحی (شریف)؛ دکتر اقلیدس (شریف)؛ ذخیره: دکتر واحدی، دکتر بهرامپور}
 
 	{\small\color{mci-gray}
-	در هر بازه‌ی سخنرانی دست‌کم چهار کاندید پیشنهاد شده است (بیشتر از صنعت و کمتر از دانشگاه)؛ از میان آن‌ها یک سخنران انتخاب می‌شود.
+	در هر بازه، سخنران‌های اصلی و ذخیره مشخص شده‌اند؛ اگر یکی از اصلی‌ها نپذیرفت، از ذخیره‌ی همان بازه دعوت می‌شود.
 	دعوت رسمی منوط به هماهنگی و تأیید سمت و وابستگی فعلی هر نفر است.}
 
-	% ───────────────── برنامه‌ی یک‌روزه ─────────────────
 	{\small
 	\setlength{\tabcolsep}{4pt}
 	\renewcommand{\arraystretch}{1.3}
 	\begin{longtable}{|>{\centering\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{9.2cm}|}
 		\hline
-		\rowcolor{mci-blue}\textcolor{white}{\textbf{ساعت}} & \textcolor{white}{\textbf{محور / عنوان}} & \textcolor{white}{\textbf{سخنران‌های کاندید}} \\
+		\rowcolor{mci-blue}\textcolor{white}{\textbf{ساعت}} & \textcolor{white}{\textbf{محور / عنوان}} & \textcolor{white}{\textbf{سخنران‌ها}} \\
 		\hline
 		\endfirsthead
 		\hline
-		\rowcolor{mci-blue}\textcolor{white}{\textbf{ساعت}} & \textcolor{white}{\textbf{محور / عنوان}} & \textcolor{white}{\textbf{سخنران‌های کاندید}} \\
+		\rowcolor{mci-blue}\textcolor{white}{\textbf{ساعت}} & \textcolor{white}{\textbf{محور / عنوان}} & \textcolor{white}{\textbf{سخنران‌ها}} \\
 		\hline
 		\endhead
 		\hline
 		\endfoot
 
-		۰۸:۳۰ تا ۰۹:۰۰ & ثبت‌نام & پذیرش مهمانان \\
+		\tm{08:30} تا \tm{09:00} & ثبت‌نام & پذیرش مهمانان \\
 		\hline
 		\rowcolor{mci-light}
-		۰۹:۰۰ تا ۰۹:۱۵ \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & دکتر اخوان (مدیرعامل همراه اول) \\
+		\tm{09:00} تا \tm{09:15} \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & دکتر اخوان (مدیرعامل همراه اول) \\
 		\hline
 		\rowcolor{mci-light}
-		۰۹:۱۵ تا ۰۹:۳۰ \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & دکتر افشین (ریاست معاونت علمی)؛ چشم‌انداز و اهداف معاونت در توسعه‌ی اقتصاد دانش‌بنیان کوانتوم \\
+		\tm{09:15} تا \tm{09:30} \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & \spk{دکتر افشین (ریاست معاونت علمی)؛ چشم‌انداز و اهداف معاونت در توسعه‌ی اقتصاد دانش‌بنیان کوانتوم}{دکتر وحید جان‌نثاری (ستاد کوانتوم معاونت علمی)} \\
 		\hline
 		\rowcolor{mci-light}
-		۰۹:۳۰ تا ۰۹:۴۵ \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & دکتر کشاورزی (مرکز تحقیق و توسعه همراه اول)؛ موضوع: \placeholder{موضوع سخنرانی} \\
+		\tm{09:30} تا \tm{09:45} \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & افتتاحیه & دکتر کشاورزی (مرکز تحقیق و توسعه همراه اول)؛ موضوع: \placeholder{موضوع سخنرانی} \\
 		\hline
 		\rowcolor{gray!10}
-		۰۹:۴۵ تا ۰۹:۵۰ \newline {\footnotesize\color{mci-gray}۵ دقیقه} & کلیپ ۱ & معرفی معاونت علمی، حمایت‌ها و اهداف \tg{کلیپ} \\
+		\tm{09:45} تا \tm{09:50} \newline {\footnotesize\color{mci-gray}۵ دقیقه} & کلیپ ۱ & معرفی معاونت علمی، حمایت‌ها، اهداف و مراکز نوآوری کوانتوم \tg{کلیپ} \\
 		\hline
 		\rowcolor{mci-light}
-		۰۹:۵۰ تا ۱۰:۰۵ \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & اسلات بانک مرکزی \newline (اعلام نیاز) & یکی از معاونین بانک مرکزی؛ معاونتی که به حوزه‌ی فناوری‌های نوین و کوانتوم نزدیک‌تر است \tg{نیاز}؛ جایگزین: یکی از بانک‌های بزرگ، با هماهنگی بانک مرکزی \tg{نیاز} \\
+		\tm{09:50} تا \tm{10:05} \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & ریورس پیچ \newline (بانک مرکزی) & \spk{نماینده‌ی بانک مرکزی \tg{نیاز}}{یکی از بانک‌های بزرگ، با هماهنگی بانک مرکزی \tg{نیاز}} \\
 		\hline
-		۱۰:۰۵ تا ۱۰:۵۰ \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPA & \cndPA \\
+		\tm{10:05} تا \tm{10:50} \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPA & \cndPA \\
 		\hline
 		\rowcolor{mci-gold!15}
-		۱۰:۵۰ تا ۱۱:۱۰ & پذیرایی اول & وقفه‌ی چای و شبکه‌سازی \\
+		\tm{10:50} تا \tm{11:10} & پذیرایی اول & وقفه‌ی چای و شبکه‌سازی \\
+		\hline
+		\tm{11:10} تا \tm{11:55} \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlQA & \cndQA \\
+		\hline
+		\tm{11:55} تا \tm{12:25} \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlPB & \cndPB \\
+		\hline
+		\tm{12:25} تا \tm{12:55} \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlQB & \cndQB \\
+		\hline
+		\rowcolor{mci-gold!15}
+		\tm{12:55} تا \tm{13:55} & ناهار و نماز & ناهار \\
 		\hline
 		\rowcolor{gray!10}
-		۱۱:۱۰ تا ۱۱:۱۵ \newline {\footnotesize\color{mci-gray}۵ دقیقه} & کلیپ ۲ & هدف از ایجاد مراکز نوآوری کوانتوم در کشور و معرفی مراکز \tg{کلیپ} \\
+		\tm{13:55} تا \tm{14:00} \newline {\footnotesize\color{mci-gray}۵ دقیقه} & کلیپ ۲ & حمایت معاونت علمی از شرکت‌های دانش‌بنیان و اعضای هیئت علمی \tg{کلیپ} \\
 		\hline
-		۱۱:۱۵ تا ۱۲:۰۰ \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlQA & \cndQA \\
+		\tm{14:00} تا \tm{14:40} \newline {\footnotesize\color{mci-gray}۴۰ دقیقه} & \ttlIR & \cndIR \\
 		\hline
-		۱۲:۰۰ تا ۱۲:۳۰ \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlPB & \cndPB \\
-		\hline
-		۱۲:۳۰ تا ۱۳:۰۰ \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlQB & \cndQB \\
+		\tm{14:40} تا \tm{15:25} \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPC & \cndPC \\
 		\hline
 		\rowcolor{mci-gold!15}
-		۱۳:۰۰ تا ۱۴:۰۰ & ناهار و نماز & ناهار \\
+		\tm{15:25} تا \tm{15:45} & پذیرایی دوم & وقفه‌ی چای و شبکه‌سازی \\
 		\hline
-		\rowcolor{gray!10}
-		۱۴:۰۰ تا ۱۴:۰۵ \newline {\footnotesize\color{mci-gray}۵ دقیقه} & کلیپ ۳ & حمایت معاونت علمی از شرکت‌های دانش‌بنیان و اعضای هیئت علمی \tg{کلیپ} \\
+		\tm{15:45} تا \tm{16:30} \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlQC & \cndQC \\
 		\hline
-		۱۴:۰۵ تا ۱۴:۵۰ \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPC & \cndPC \\
-		\hline
-		۱۴:۵۰ تا ۱۵:۳۵ \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlQC & \cndQC \\
-		\hline
-		\rowcolor{mci-gold!15}
-		۱۵:۳۵ تا ۱۵:۵۵ & پذیرایی دوم & وقفه‌ی چای و شبکه‌سازی \\
-		\hline
-		۱۵:۵۵ تا ۱۶:۲۵ \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlPD & \cndPD \\
-		\hline
-		۱۶:۲۵ تا ۱۶:۵۵ \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlQD & \cndQD \\
+		\tm{16:30} تا \tm{17:00} \newline {\footnotesize\color{mci-gray}۳۰ دقیقه} & \ttlST & \cndST \\
 		\hline
 		\rowcolor{mci-light}
-		۱۶:۵۵ تا ۱۷:۴۰ \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPanel & \cndPanel \\
+		\tm{17:00} تا \tm{17:45} \newline {\footnotesize\color{mci-gray}۴۵ دقیقه} & \ttlPanel & \cndPanel \\
 		\hline
-		۱۷:۴۰ تا ۱۸:۰۰ \newline {\footnotesize\color{mci-gray}۲۰ دقیقه} & جمع‌بندی و اهدای جوایز & جمع‌بندی رویداد، اهدای جوایز و تقدیرها (\placeholder{دریافت‌کنندگان})، اعلام برنامه‌ی روز کارگاه \\
+		\tm{17:45} تا \tm{18:00} \newline {\footnotesize\color{mci-gray}۱۵ دقیقه} & جمع‌بندی & جمع‌بندی رویداد و اعلام برنامه‌ی روز کارگاه \\
 		\hline
 	\end{longtable}
 	}
@@ -357,17 +355,8 @@
 	{\small\color{mci-gray}
 	تهیه‌ی کلیپ‌ها (هر کدام حدود ۵ دقیقه): \placeholder{مسئول تهیه‌ی کلیپ‌ها}.}
 
-	\subsection{سیاست ذخیره و جایگزینی}
-
-	ترتیب نام‌ها در هر خط (صنعت / دانشگاه) ترتیب اولویت دعوت است.
-	اگر نفر اولویت‌دار نپذیرفت یا نتوانست حضور یابد، نفر بعدی همان خط دعوت می‌شود و در صورت نیاز از فهرست ذخیره‌ی مشترک زیر جایگزین می‌شود:
-	\begin{itemize}[rightmargin=0.5cm, itemsep=3pt]
-		\item \textbf{افتتاحیه:} در صورت حضورنیافتن دکتر افشین، دکتر وحید جان‌نثاری (ستاد کوانتوم معاونت علمی)
-		\item \textbf{اسلات بانک مرکزی:} یکی از بانک‌های بزرگ، با هماهنگی بانک مرکزی
-		\item \textbf{پیچ شرکت‌های ایرانی:} فوتون‌کاران (دکتر شجاعی)، تک‌فن، شرکت دکتر مهری حمیدی، نورآبی لیزر (دکتر آتوسا عربانیان) و زمهریرسازان؛ مرتبط‌بودن محصول با دو محور رویداد پیش از دعوت بررسی می‌شود
-		\item \textbf{تجربه‌ی عملیاتی و پروژه‌های حمایت‌شده:} دکتر سررشته‌داری، دکتر ایمان میرزایی و دکتر نگار اشعری (پروژه‌های انجام‌شده با حمایت معاونت علمی)؛ دکتر اکبری (مرکز کوانتومی شریف)
-		\item \textbf{پیچ‌های آنلاین:} شرکت‌های خارجی پیوست ب که در هیچ بازه‌ای کاندید نیستند
-	\end{itemize}
+	\subsection*{ذخیره‌ی عمومی}
+	برای بازه‌های تجربه‌ی عملیاتی و پایلوت، در صورت کمبود سخنران: دکتر سررشته‌داری، دکتر ایمان میرزایی و دکتر نگار اشعری (پروژه‌های انجام‌شده با حمایت معاونت علمی) و دکتر اکبری (مرکز کوانتومی شریف).
 
 	% ════════════════════════════════════════════════════════
 	%  ۴. روز کارگاه
@@ -393,28 +382,28 @@
 		\hline
 		\endfoot
 
-		۰۸:۳۰ تا ۰۹:۰۰ & ثبت‌نام & \\
+		\tm{08:30} تا \tm{09:00} & ثبت‌نام & \\
 		\hline
-		۰۹:۰۰ تا ۱۲:۳۰ \newline سالن ۱ &
+		\tm{09:00} تا \tm{12:30} \newline سالن ۱ &
 		\textbf{الگوریتم‌های \lr{PQC}} \newline استانداردهای \lr{NIST}: \lr{ML-KEM}، \lr{ML-DSA} و \lr{SLH-DSA} (\lr{FIPS 203/204/205})؛ حالت ترکیبی (\lr{Hybrid}) در \lr{TLS}؛ چابکی رمزنگاری و برنامه‌ی مهاجرت &
 		\placeholder{مدرس} \\
 		\hline
-		۰۹:۰۰ تا ۱۲:۳۰ \newline سالن ۲ &
+		\tm{09:00} تا \tm{12:30} \newline سالن ۲ &
 		\textbf{اینترنت کوانتومی} \newline درهم‌تنیدگی و تله‌پورتیشن، پروتکل‌های \lr{BB84} و \lr{E91}، تکرارکننده‌های کوانتومی و شبیه‌سازی شبکه‌های کوانتومی &
 		\placeholder{مدرس} \\
 		\hline
 		\rowcolor{mci-gold!15}
-		۱۲:۳۰ تا ۱۳:۴۵ & ناهار و نماز & \\
+		\tm{12:30} تا \tm{13:45} & ناهار و نماز & \\
 		\hline
-		۱۳:۴۵ تا ۱۷:۱۵ \newline سالن ۱ &
+		\tm{13:45} تا \tm{17:15} \newline سالن ۱ &
 		\textbf{مقدمه‌ای عملی بر \lr{Qiskit}} \newline مدارهای کوانتومی، الگوریتم‌های پایه (\lr{Grover}، \lr{QFT}، \lr{VQE}) و اجرا روی شبیه‌ساز و سخت‌افزار واقعی &
 		محمد رضیئی \\
 		\hline
-		۱۳:۴۵ تا ۱۷:۱۵ \newline سالن ۲ &
+		\tm{13:45} تا \tm{17:15} \newline سالن ۲ &
 		\textbf{یادگیری ماشین کوانتومی (\lr{QML})} \newline مدارهای پارامتری، \lr{Variational Classifiers} و \lr{Quantum Kernels} با \lr{PennyLane}؛ آشنایی با محدودیت‌ها و کاربردهای واقعی &
 		\placeholder{مدرس} \\
 		\hline
-		۱۷:۱۵ تا ۱۷:۳۰ & جمع‌بندی و اعطای گواهی & \\
+		\tm{17:15} تا \tm{17:30} & جمع‌بندی و اعطای گواهی & \\
 		\hline
 	\end{longtable}
 	}
